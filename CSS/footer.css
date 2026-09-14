@@ -1,0 +1,280 @@
+
+/* =============================================
+   MODAL DO CARRINHO
+   ============================================= */
+.container-modal {
+
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    /* Z-index maior que footer */
+
+    justify-content: center;
+    align-items: center;
+    display: none;
+    margin: 0 auto;
+
+}
+
+.container-modal.active {
+    display: flex;
+    /* Mostra quando tem classe active */
+}
+
+.modal-caixa-menor {
+
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    /* Não ultrapassa 80% da altura da tela */
+    overflow: hidden;
+
+    background-color: #FFFACD;
+    /* Cor creme para modal */
+    border-radius: 8px;
+    min-width: 448px;
+    max-width: 90%;
+    max-height:90%;
+    padding: 24px;
+    border: 2px solid #D2691E;
+    /* Borda marrom */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.meu-carinho {
+
+    font-size: 1.5rem;
+    font-weight: bolder;
+    font-family: "Bebas Neue", sans-serif;
+
+}
+
+.card-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    max-height: 50%;
+    /* Trava a altura equivalente a ~4 ou 5 itens */
+    overflow-y: auto;
+    /* Permite rolar os demais produtos sem esticar o modal */
+    flex: 1;
+}
+
+.preco-total {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 16px;
+}
+
+.preco-total span {
+
+    color: #8B4513;
+}
+
+
+.endereco-entrega {
+    margin-left: 16px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+.input-type {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #D2691E;
+    background: #FFF8DC;
+    padding: 8px;
+    margin-left: 16px;
+    font-size: 1rem;
+}
+
+.digite-erro {
+    display: none;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    color: #dc2626;
+    text-transform: uppercase;
+    animation: shake 0.5s;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-8px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(8px);
+    }
+}
+
+.animated-element {
+    animation: shake 0.8s ease infinite normal;
+}
+
+.botoes-modal {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px;
+    width: 100%;
+}
+
+.botao {
+    font-family: "Roboto", sans-serif;
+    color: #fff;
+    background: #D2691E;
+    box-shadow: 0 4px 0 #8B4513;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao:hover {
+
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8B4513;
+}
+
+.botao:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8B4513;
+}
+
+@media (max-width: 600px) {
+    .modal-caixa-menor {
+        min-width: 80%;
+        text-align: center;
+    }
+}
+
+input {
+
+    margin-top: 8px;
+    padding: 8px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+footer button {
+    width: 100%;
+    background-color: #8B4513;
+    /* Marrom estilo cardápio */
+    color: #FFFACD;
+    font-size: 1.125rem;
+    /* Creme para texto */
+}
+
+.carrinho-item {
+
+    max-height: 304px;
+    /* Adiciona barra de rolagem se a lista for grande */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* Espaçamento entre cada item do carrinho */
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+
+}
+
+@media (max-width: 600px) {
+
+    #cart-itempx {
+
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+}
+
+.carrinho-card-conteudo {
+
+    max-width: 90vh;
+    padding: 24px;
+    margin-bottom: 8px;
+    
+}
+
+.produto-nome {
+
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #5D4037;
+}
+
+.produto-qtd {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: #5D4037;
+}
+
+.produto-preco {
+
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #5D4037;
+
+}
+
+.preco-total, .endereco-entrega, .produto-preco {
+    color: #5D4037;
+    text-transform: uppercase;
+
+
+}
+
+.btn-remover {
+    color: #fff;
+    background: #dc2626;
+    /* Marrom avermelhado estilo cardápio */
+    box-shadow: 0 4px 0 #dc2626;
+    /* Marrom mais escuro para sombra */
+    border-radius: 8px;
+    padding: 8px;
+    font-weight: 400;
+
+}
+
+
+.btn-remover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #991b1b;
+}
+
+.btn-remover:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #991b1b;
+}

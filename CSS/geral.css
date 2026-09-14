@@ -1,0 +1,41 @@
+
+/* =============================================
+   RESET E ESTILOS GLOBAIS
+   ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #FFF8DC, #FAF3D5);
+    /* Cor creme fundo geral */
+    font-family: "Roboto", sans-serif;
+    /* Fonte padrão para textos */
+}
+
+/* =============================================
+   FONTES DO PROJETO
+   ============================================= */
+
+/* Títulos com Bebas Neue */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Bebas Neue", sans-serif;
+}
+
+/* Textos e parágrafos com Roboto */
+p,
+span,
+label,
+input,
+button,
+a {
+    font-family: "Roboto", sans-serif;
+    color: #f9f9f9;
+}

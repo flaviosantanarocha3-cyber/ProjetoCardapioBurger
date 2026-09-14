@@ -1,0 +1,196 @@
+
+/* =============================================
+   MAIN E IMAGENS GERAIS
+   ============================================= */
+main div img {
+    width: 15%;
+    transition: 0.5s;
+}
+
+main div img:hover {
+    transform: scale(1.1);
+}
+/* =============================================
+   GRID CARDÁPIO - ALIMENTAÇÃO
+   ============================================= */
+.grid-cardapio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-produto {
+
+    /* Cor creme para cards */
+    border-radius: 16px;
+     background: linear-gradient(135deg, #fffaf5, #ead5c0,#cba177);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #D2691E;
+    /* Borda marrom estilo cardápio */
+}
+
+.card-produto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
+    /* Sombra marrom */
+    border-color: #8B4513;
+    /* Borda mais escura no hover */
+}
+
+.card-produto img {
+
+    width: 50%;
+    height: 152px;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 16px;
+    margin-top: 8px;
+    box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
+
+
+}
+
+.card-produto img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =============================================
+   CAIXA DE PRODUTOS
+   ============================================= */
+.caixa-produto {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 8px;
+    flex: 1;
+}
+
+.nome-produto {
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: #8B4513;
+    /* Marrom escuro para nomes */
+    margin: 0;
+}
+
+.descricao-produto {
+    font-size: 0.875rem;
+    text-align: justify;
+    color: #5D4037;
+    /* Marrom escuro para descrições */
+    line-height: 1.5;
+    margin: 0 auto;
+    flex: 1;
+
+}
+
+.caixa-valor-botao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+}
+
+.valor {
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: #D2691E;
+    /* Marrom avermelhado para preços */
+    margin: 0;
+}
+
+/* =============================================
+   BOTÕES
+   ============================================= */
+.cf-btn-lift {
+    color: #fff;
+    background: #D2691E;
+    /* Marrom avermelhado estilo cardápio */
+    box-shadow: 0 4px 0 #8B4513;
+    /* Marrom mais escuro para sombra */
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.cf-btn-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8B4513;
+}
+
+.cf-btn-lift:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8B4513;
+}
+
+/* =============================================
+   SEÇÃO BEBIDAS
+   ============================================= */
+.container-bebidas {
+    display: block;
+    text-align: center;
+    margin: 8px;
+    padding: 8px;
+}
+
+.container-bebidas h2 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.grid-bebidas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-bebidas {
+
+     background: linear-gradient(135deg, #fffaf5, #ead5c0,#cba177);
+    /* Cor creme para cards de bebidas */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #D2691E;
+    margin-bottom: 24px;
+    /* Borda marrom estilo cardápio */
+}
+
+.card-bebidas img {
+
+    width: 100%;
+    height: 152px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 24px;
+    margin-top: 8px;
+    transition: 0.5s;
+    
+}
+
+.card-bebidas img:hover {
+    transform: scale(1.05);
+}
+
+.card-bebidas:hover {
+
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
+    /* Sombra marrom */
+    border-color: #8B4513;
+    /* Borda mais escura no hover */
+}
+

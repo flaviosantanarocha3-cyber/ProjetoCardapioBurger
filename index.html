@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!-- =============================================
+     HEAD - Metadados e links externos
+     ============================================= -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords"
+        content="hamburgueria, x-burger, cheeseburger, lanche artesanal, refrigerante, combos, Coca-Cola, Fanta, Guaraná Antarctica">
+    <meta name="description"
+        content="Hamburgueria artesanal com variedade de sabores irresistíveis. X-Burgers, refrigerantes e combos preparados com ingredientes frescos e sabor único.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Point Burger">
+    <meta property="og:description"
+        content="Hamburgueria artesanal com sabores únicos, burgers suculentos e combos irresistíveis.">
+    <meta property="og:image" content="[https://seusite.com/imagem.jpg](https://seusite.com/imagem.jpg)">
+    <meta property="og:url" content="[https://seusite.com](https://seusite.com)">
+    <meta property="og:type" content="website">
+    <!-- =============================================
+     FONTES-Titulos bebas Textos-ROBOTO
+     ============================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./CSS/footer.css">
+    <link rel="stylesheet" href="./CSS/geral.css">
+    <link rel="stylesheet" href="./CSS/header.css">
+    <link rel="stylesheet" href="./CSS/sections.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <title> Point Burger </title>
+</head>
+
+<!-- =============================================
+     BODY - Conteúdo principal
+     ============================================= -->
+
+<body>
+
+    <!-- =============================================
+         HEADER - Cabeçalho com logo e informações
+         ============================================= -->
+    <header>
+        <div class="caixa-header">
+            <img src="./imagens/logo-burger.png" alt="logo">
+            <h1> Point Burger</h1>
+            <span> Endereço: Av. Modelo, 000 – Bairro Central</span>
+        </div>
+
+        <div>
+            <span class="horario" id="date-span">Funcionamos de terça a domingo, das 18h às 22h.</span>
+        </div>
+    </header>
+
+    <!-- =============================================
+         TÍTULO PRINCIPAL
+         ============================================= -->
+    <h2>
+        Explore nosso cardápio
+    </h2>
+
+    <!-- =============================================
+         MENU PRINCIPAL
+         ============================================= -->
+    <div id="menu">
+
+        <!-- =============================================
+             SEÇÃO CARDÁPIO - ALIMENTAÇÃO
+             ============================================= -->
+        <main>
+            <div class="grid-cardapio">
+                <!-- Card 1: X-Burger Clássico -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lanche1-comprimida-redimensionada.webp" alt="burger1">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">01-X-Burger Clássico</p>
+                        <p class="descricao-produto">Hambúrguer artesanal com queijo cheddar, alface, tomate e molho
+                            especial.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$25.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="01-X-Burger Clássico"
+                                data-price="25.90">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2:X-Burger Gigante -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/jancheGigante-comprimida.webp" alt="burger2">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">02-X-Burger Gigante</p>
+                        <p class="descricao-produto">Hambúrguer artesanal com múltiplas camadas de carne bovina, queijo
+                            derretido, alface, tomate e pão com gergelim.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$39.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="02-X-Burger Gigante"
+                                data-price="39.90">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3:X-Burger Explosivo -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lancheexplosivo-comprimida.webp" alt="burger3">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">03-X-Burger Explosivo</p>
+                        <p class="descricao-produto">Hambúrguer artesanal com duas camadas de carne bovina, queijo
+                            derretido, alface, tomate e pão com gergelim.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$30.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="03-X-Burger Explosivo"
+                                data-price="30.90">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: X-Bacon Supremo -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lanche2-redimensionada.webp" alt="burger4">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">04-X-Bacon Supremo</p>
+                        <p class="descricao-produto">Hambúrguer com bacon crocante, queijo prato, cebola caramelizada e
+                            maionese defumada.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$32.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="04-X-Bacon Supremo"
+                                data-price="32.90">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: X-Salada Especial -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lanche3-comprimida-redimensionada.webp" alt="burger5">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">05-X-Salada Especial</p>
+                        <p class="descricao-produto">Hambúrguer grelhado com mix de folhas verdes, tomate, pepino e
+                            molho de iogurte.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$28.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="05-X-Salada Especial"
+                                data-price="28.90">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Double Cheddar -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lanche4-comprimida-redimensionada.webp" alt="burger6">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">06-Double Cheddar</p>
+                        <p class="descricao-produto">Dois hambúrgueres com dobro de cheddar, cebola roxa e picles.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$35.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="06-Double Cheddar"
+                                data-price="35.90">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: X-Frango Crispy -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lanche5-comprimida-redimensionada.webp" alt="burger7">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">07-X-Frango Crispy</p>
+                        <p class="descricao-produto">Hambúrguer de frango empanado crocante com alface americana e molho
+                            barbecue.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$26.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="07-X-Frango Crispy"
+                                data-price="26.90">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8: Veggie Burger -->
+                <div class="card-produto">
+                    <img src="./imagens/lanches/lanche6-comprimida-redimensionada.webp" alt="burger8">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">08-Veggie Burger</p>
+                        <p class="descricao-produto">Hambúrguer de grão-de-bico com cogumelos, rúcula e molho de ervas.
+                        </p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$29.90</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="08-Veggie Burger"
+                                data-price="29.90">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =============================================
+             SEÇÃO CARDÁPIO - BEBIDAS
+             ============================================= -->
+        <div class="container-bebidas">
+            <h2>
+                bebidas
+            </h2>
+            <div class="grid-bebidas">
+                <!-- Bebida 1: Fanta Lata -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/fanta.png" alt="bebida" class="imagem-bebida">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Fanta-lata</p>
+                        <p class="descricao-produto">Fanta Laranja 350 ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$6.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="fanta-Lata"
+                                data-price="6.00">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 2: Pepsi Lata -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/Pepsi-Classic-comprimida.png" alt="bebida" class="imagem-bebida">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Pepsi-lata</p>
+                        <p class="descricao-produto">Refrigerante Pepsi 350 ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$6.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="Pepsi-lata"
+                                data-price="7.00">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 3: Pepsi Lata -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/Coca-Cola-Sem-Acucar-lata-350m.png" alt="bebida" class="imagem-bebida">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Coca-Cola Zero Açúcar-lata</p>
+                        <p class="descricao-produto">Coca-Cola Zero 350 ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$8.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn"
+                                data-name="Coca-Cola Zero Açúcar-lata" data-price="6.00">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 4: Coca-Cola Lata -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/coca-cola.png" alt="bebida2">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Coca-cola Lata</p>
+                        <p class="descricao-produto"> Coca-Cola 350 ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$7.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="Coca-cola Lata"
+                                data-price="7.00">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 5: Sprite Lata -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/sprite.png" alt="bebida3">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Sprite Lata</p>
+                        <p class="descricao-produto">Sprite 350 ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$5.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="Sprite Lata"
+                                data-price="5.00">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 6: Guaraná Antarctica -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/guaranaAntartica.png" alt="bebida4">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Guaraná Antarctica</p>
+                        <p class="descricao-produto">Guaraná Antarctica 350 ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$6.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="Guaraná Antarctica"
+                                data-price="6.00">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 7: Suco de Laranja -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/laranja.png" alt="bebida5">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Suco de Laranja</p>
+                        <p class="descricao-produto">Suco natural 500ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$8.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="Suco de Laranja"
+                                data-price="8.00">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 8: Água Mineral -->
+                <div class="card-bebidas">
+                    <img src="./imagens/bebidas/agua.png" alt="bebida6">
+                    <div class="caixa-produto">
+                        <p class="nome-produto">Água Mineral</p>
+                        <p class="descricao-produto">Água mineral 500ml.</p>
+                        <div class="caixa-valor-botao">
+                            <p class="valor">R$4.00</p>
+                            <button type="button" class="cf-btn-lift add-to-card-btn" data-name="Água Mineral"
+                                data-price="4.00">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         MODAL DO CARRINHO
+         ============================================= -->
+    <div class="container-modal" id="cart-modal">
+        <div class="modal-caixa-menor">
+            <h2 class="meu-carinho"> Meu carrinho </h2>
+
+            <div id="cart-item" class="card-item"></div>
+            <p class="preco-total"> Total: <span id="cart-total">0.00</span></p>
+
+            <p class="endereco-entrega">ENDEREÇO DE ENTREGA</p>
+            
+
+            <!-- 1. Campo de CEP -->
+            <input type="text" placeholder="Digite seu CEP (ex: 01001000)" id="cep-input" class="input-type">
+
+            <!-- 2. Campo da Rua (preenchido pela API) -->
+            <input type="text" placeholder="Rua, Bairro, Cidade" id="address" class="input-type">
+
+            <!-- 3. Campo de Número / Complemento -->
+            <input type="text" placeholder="Número da casa / Apto / Bloco" id="address-number" class="input-type">
+
+            <p class="digite-erro hidden" id="address-warn">Digite seu endereco completo</p>
+
+            <div class="botoes-modal">
+                <button id="close-modal-btn" class="botao">Fechar</button>
+                <button id="checkout-btn" class="botao">Finalizar pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         FOOTER - Botão do carrinho fixo
+         ============================================= -->
+    <footer>
+        <button id="cart-btn">
+            <span id="cart-counter"></span>
+            Veja meu carrinho
+            <img src="./imagens/icone carrinho.webp" alt="icone-carrinho" class="icone-carrinho">
+        </button>
+    </footer>
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <!-- =============================================
+     FIM DO BODY
+     ============================================= -->
+</body>
+
+<!-- =============================================
+     FIM DO DOCUMENTO HTML
+     ============================================= -->
+
+</html>
