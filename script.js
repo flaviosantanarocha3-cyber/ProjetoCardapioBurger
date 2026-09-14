@@ -237,29 +237,44 @@ if (estaAberto) {
 // ==========================================
 // 3. NOVA FUNÇÃO INDEPENDENTE DO CEP (Pode ficar aqui abaixo!)
 // ==========================================
-function buscarCep() {
-    let cep = cepInput.value.replace(/\D/g, '');
+document.addEventListener('DOMContentLoaded', () => {
+    const cepInput = document.getElementById('cep');
+    const addressInput = document.getElementById('address');
+    const addressNumberInput = document.getElementById('address-number');
+    const addressWarn = document.getElementById('address-warn');
 
-    if (cep.length === 8) {
-        fetch(`https://viacep.com.br/ws/${cep}/json/`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.erro) {
-                    alert("CEP não encontrado!");
-                    return;
-                }
-                addressInput.value = `${data.logradouro}, ${data.bairro} - ${data.localidade}/${data.uf}`;
-                addressWarn.style.display = 'none';
-                addressNumberInput.focus();
-            })
-            .catch(error => {
-                console.error("Erro ao buscar o CEP:", error);
-            });
+    function buscarCep() {
+        let cep = cepInput ? cepInput.value.replace(/\D/g, '') : '';
+
+        if (cep.length === 8) {
+            fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Erro na rede');
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.erro) {
+                        alert("CEP não encontrado!");
+                        return;
+                    }
+
+                    const rua = data.logradouro ? data.logradouro : '';
+                    const bairro = data.bairro ? `, ${data.bairro}` : '';
+                    const localidade = `${data.localidade}/${data.uf}`;
+
+                    if (addressInput) {
+                        addressInput.value = rua ? `${rua}${bairro} - ${localidade}` : localidade;
+                    }
+                    if (addressWarn) addressWarn.style.display = 'none';
+                    if (addressNumberInput) addressNumberInput.focus();
+                })
+                .catch(error => {
+                    console.error("Erro ao buscar o CEP:", error);
+                });
+        }
     }
-}
 
-// ==========================================
-// 4. ESCUTADORES DE EVENTOS (Final)
-// ==========================================
-// Conecta o evento 'blur' (quando o cliente clica fora do campo) à função do CEP
-cepInput.addEventListener('blur', buscarCep);
+    if (cepInput) {
+        cepInput.addEventListener('blur', buscarCep);
+    }
+});
