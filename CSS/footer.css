@@ -86,13 +86,15 @@
 }
 
 .input-type {
-    width: 100%;
+    width: calc(100% - 32px);
     border-radius: 8px;
     border: 1px solid #D2691E;
     background: #FFF8DC;
     padding: 8px;
     margin-left: 16px;
+    margin-right: 16px;
     font-size: 1rem;
+    color: #5D4037;
 }
 
 .digite-erro {

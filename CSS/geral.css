@@ -33,9 +33,13 @@ h6 {
 p,
 span,
 label,
-input,
 button,
 a {
     font-family: "Roboto", sans-serif;
     color: #f9f9f9;
+}
+
+input {
+    font-family: "Roboto", sans-serif;
+    color: #5D4037;
 }
