@@ -164,6 +164,24 @@ addressInput.addEventListener('input', function (event) {
         addressInput.style.borderColor = ''; // Reseta a borda (opcional)
     }
 });
+
+cepInput.addEventListener('input', function (event) {
+    let inputValor = event.target.value;
+
+    if (inputValor.trim() !== '') {
+        addressWarn.style.display = 'none';
+        cepInput.style.borderColor = '';
+    }
+});
+
+addressNumberInput.addEventListener('input', function (event) {
+    let inputValor = event.target.value;
+
+    if (inputValor.trim() !== '') {
+        addressWarn.style.display = 'none';
+        addressNumberInput.style.borderColor = '';
+    }
+});
 // 2. Valida o endereço ao clicar no botão de finalizar
 checkoutBtn.addEventListener('click', function () {
 
@@ -186,10 +204,33 @@ checkoutBtn.addEventListener('click', function () {
     // 2. Se o carrinho estiver vazio, não faz nada
     if (carrinho.length === 0) return;
 
-    // 3. Validação do endereço
+    // 3. Validação do endereço completa
+    let camposFaltando = [];
+
+    if (cepInput.value.trim() === '') {
+        camposFaltando.push('CEP');
+        cepInput.style.borderColor = 'rgb(239, 68, 68)';
+    } else {
+        cepInput.style.borderColor = '';
+    }
+
     if (addressInput.value.trim() === '') {
-        addressWarn.style.display = 'block';
+        camposFaltando.push('Endereço');
         addressInput.style.borderColor = 'rgb(239, 68, 68)';
+    } else {
+        addressInput.style.borderColor = '';
+    }
+
+    if (addressNumberInput.value.trim() === '') {
+        camposFaltando.push('Número');
+        addressNumberInput.style.borderColor = 'rgb(239, 68, 68)';
+    } else {
+        addressNumberInput.style.borderColor = '';
+    }
+
+    if (camposFaltando.length > 0) {
+        addressWarn.textContent = `Preencha: ${camposFaltando.join(', ')}`;
+        addressWarn.style.display = 'block';
         return;
     }
 
@@ -200,12 +241,12 @@ checkoutBtn.addEventListener('click', function () {
         return `${item.name} | Qtd: ${item.quantity} | R$ ${(item.price * item.quantity).toFixed(2)}\n`;
     }).join("");
 
-    // 5. Monta a mensagem formatada
-
+    // 5. Monta a mensagem formatada com endereço completo
+    const enderecoCompleto = `${addressInput.value.trim()}, ${addressNumberInput.value.trim()}`;
     const message = encodeURIComponent(
         `*NOVO PEDIDO*\n\n` +
         `*Itens:*\n${cartItem}\n` +
-        `*Endereço:*\n${addressInput.value.trim()}`
+        `*Endereço:*\n${enderecoCompleto}`
     );
 
     // 6. Envia para o WhatsApp
@@ -237,44 +278,58 @@ if (estaAberto) {
 // ==========================================
 // 3. NOVA FUNÇÃO INDEPENDENTE DO CEP (Pode ficar aqui abaixo!)
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-    const cepInput = document.getElementById('cep');
-    const addressInput = document.getElementById('address');
-    const addressNumberInput = document.getElementById('address-number');
-    const addressWarn = document.getElementById('address-warn');
+function buscarCep() {
+    let cep = cepInput.value.replace(/\D/g, '');
 
-    function buscarCep() {
-        let cep = cepInput ? cepInput.value.replace(/\D/g, '') : '';
+    console.log('CEP digitado:', cep);
 
-        if (cep.length === 8) {
-            fetch(`https://viacep.com.br/ws/${cep}/json/`)
-                .then(response => {
-                    if (!response.ok) throw new Error('Erro na rede');
-                    return response.json();
-                })
-                .then(data => {
-                    if (data.erro) {
-                        alert("CEP não encontrado!");
-                        return;
-                    }
+    if (cep.length === 8) {
+        console.log('Buscando CEP:', cep);
+        fetch(`https://viacep.com.br/ws/${cep}/json/`)
+            .then(response => {
+                console.log('Resposta da API:', response);
+                if (!response.ok) throw new Error('Erro na rede');
+                return response.json();
+            })
+            .then(data => {
+                console.log('Dados do CEP:', data);
+                if (data.erro) {
+                    alert("CEP não encontrado!");
+                    return;
+                }
 
-                    const rua = data.logradouro ? data.logradouro : '';
-                    const bairro = data.bairro ? `, ${data.bairro}` : '';
-                    const localidade = `${data.localidade}/${data.uf}`;
+                const rua = data.logradouro ? data.logradouro : '';
+                const bairro = data.bairro ? `, ${data.bairro}` : '';
+                const localidade = `${data.localidade}/${data.uf}`;
 
-                    if (addressInput) {
-                        addressInput.value = rua ? `${rua}${bairro} - ${localidade}` : localidade;
-                    }
-                    if (addressWarn) addressWarn.style.display = 'none';
-                    if (addressNumberInput) addressNumberInput.focus();
-                })
-                .catch(error => {
-                    console.error("Erro ao buscar o CEP:", error);
-                });
-        }
+                console.log('Endereço montado:', rua, bairro, localidade);
+
+                if (addressInput) {
+                    addressInput.value = rua ? `${rua}${bairro} - ${localidade}` : localidade;
+                    console.log('Endereço preenchido no input:', addressInput.value);
+                }
+                if (addressWarn) addressWarn.style.display = 'none';
+                if (addressNumberInput) addressNumberInput.focus();
+            })
+            .catch(error => {
+                console.error("Erro ao buscar o CEP:", error);
+                alert("Erro ao buscar CEP. Verifique sua conexão.");
+            });
+    } else {
+        console.log('CEP não tem 8 dígitos');
     }
+}
 
-    if (cepInput) {
-        cepInput.addEventListener('blur', buscarCep);
+// Aguarda o DOM estar completamente carregado antes de adicionar o evento
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM carregado, configurando evento do CEP');
+    const cepInputCheck = document.getElementById('cep-input');
+    console.log('Elemento CEP encontrado:', cepInputCheck);
+
+    if (cepInputCheck) {
+        cepInputCheck.addEventListener('blur', buscarCep);
+        console.log('Evento blur adicionado ao input CEP');
+    } else {
+        console.error('Elemento cep-input não encontrado!');
     }
 });
