@@ -4,6 +4,8 @@ Projeto de um **cardápio digital para hamburgueria**, desenvolvido com HTML, CS
 
 A proposta é apresentar os produtos de uma hamburgueria de forma simples, organizada e responsiva, permitindo que o cliente visualize o cardápio e interaja com o carrinho.
 
+![alt text](image.png)
+
 ## Tecnologias utilizadas
 
 * HTML5

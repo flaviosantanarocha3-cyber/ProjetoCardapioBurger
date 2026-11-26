@@ -10,6 +10,49 @@ main div img {
 main div img:hover {
     transform: scale(1.1);
 }
+
+/* =============================================
+   CATEGORY BUTTONS
+   ============================================= */
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px 0;
+    padding: 0 16px;
+}
+
+.category-btn {
+    background-color: #333333;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: "Roboto", sans-serif;
+}
+
+.category-btn:hover {
+    background-color: #444444;
+}
+
+.category-btn.active {
+    background-color: #333333;
+    border-bottom: 3px solid #FF6B00;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333333;
+    margin: 32px 0 16px 0;
+    padding: 0 16px;
+    font-family: "Roboto", sans-serif;
+}
+
 /* =============================================
    GRID CARDÁPIO - ALIMENTAÇÃO
    ============================================= */
@@ -24,35 +67,35 @@ main div img:hover {
 
 .card-produto {
 
-    /* Cor creme para cards */
+    /* White card with subtle shadow */
     border-radius: 16px;
-     background: linear-gradient(135deg, #fffaf5, #ead5c0,#cba177);
+    background: #ffffff;
     overflow: hidden;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
-    border: 2px solid #D2691E;
-    /* Borda marrom estilo cardápio */
+    border: 1px solid #e0e0e0;
+    /* Light border */
 }
 
 .card-produto:hover {
     transform: translateY(-8px);
-    box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
-    /* Sombra marrom */
-    border-color: #8B4513;
-    /* Borda mais escura no hover */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    /* Subtle shadow */
+    border-color: #FF6B00;
+    /* Orange border on hover */
 }
 
 .card-produto img {
 
-    width: 50%;
-    height: 152px;
+    width: 70%;
+    height: 180px;
     object-fit: cover;
     margin: 0 auto;
-    border-radius: 16px;
-    margin-top: 8px;
-    box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
+    border-radius: 12px;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
 
 }
@@ -76,16 +119,16 @@ main div img:hover {
 .nome-produto {
     font-size: 1.125rem;
     font-weight: bold;
-    color: #8B4513;
-    /* Marrom escuro para nomes */
+    color: #333333;
+    /* Dark grey for names */
     margin: 0;
 }
 
 .descricao-produto {
     font-size: 0.875rem;
     text-align: justify;
-    color: #5D4037;
-    /* Marrom escuro para descrições */
+    color: #666666;
+    /* Medium grey for descriptions */
     line-height: 1.5;
     margin: 0 auto;
     flex: 1;
@@ -102,8 +145,8 @@ main div img:hover {
 .valor {
     font-size: 1.125rem;
     font-weight: bold;
-    color: #D2691E;
-    /* Marrom avermelhado para preços */
+    color: #FF6B00;
+    /* Orange for prices */
     margin: 0;
 }
 
@@ -112,22 +155,35 @@ main div img:hover {
    ============================================= */
 .cf-btn-lift {
     color: #fff;
-    background: #D2691E;
-    /* Marrom avermelhado estilo cardápio */
-    box-shadow: 0 4px 0 #8B4513;
-    /* Marrom mais escuro para sombra */
+    background: #FF6B00;
+    /* Orange */
+    box-shadow: 0 4px 0 #CC5500;
+    /* Darker orange for shadow */
     border-radius: 8px;
     padding: 8px;
+    font-weight: bold;
+    position: relative;
+    padding-left: 32px;
+}
+
+.cf-btn-lift::before {
+    content: "+";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    font-weight: bold;
 }
 
 .cf-btn-lift:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 0 #8B4513;
+    box-shadow: 0 6px 0 #CC5500;
 }
 
 .cf-btn-lift:active {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 #8B4513;
+    box-shadow: 0 2px 0 #CC5500;
 }
 
 /* =============================================
@@ -138,11 +194,6 @@ main div img:hover {
     text-align: center;
     margin: 8px;
     padding: 8px;
-}
-
-.container-bebidas h2 {
-    font-size: 3rem;
-    font-weight: bold;
 }
 
 .grid-bebidas {
@@ -156,17 +207,17 @@ main div img:hover {
 
 .card-bebidas {
 
-     background: linear-gradient(135deg, #fffaf5, #ead5c0,#cba177);
-    /* Cor creme para cards de bebidas */
+    background: #ffffff;
+    /* White card */
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
-    border: 2px solid #D2691E;
+    border: 1px solid #e0e0e0;
     margin-bottom: 24px;
-    /* Borda marrom estilo cardápio */
+    /* Light border */
 }
 
 .card-bebidas img {
@@ -188,9 +239,9 @@ main div img:hover {
 .card-bebidas:hover {
 
     transform: translateY(-8px);
-    box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
-    /* Sombra marrom */
-    border-color: #8B4513;
-    /* Borda mais escura no hover */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    /* Subtle shadow */
+    border-color: #FF6B00;
+    /* Orange border on hover */
 }
 

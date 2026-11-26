@@ -33,15 +33,15 @@
     /* Não ultrapassa 80% da altura da tela */
     overflow: hidden;
 
-    background-color: #FFFACD;
-    /* Cor creme para modal */
+    background-color: #ffffff;
+    /* White for modal */
     border-radius: 8px;
     min-width: 448px;
     max-width: 90%;
     max-height:90%;
     padding: 24px;
-    border: 2px solid #D2691E;
-    /* Borda marrom */
+    border: 1px solid #e0e0e0;
+    /* Light border */
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
@@ -50,6 +50,7 @@
     font-size: 1.5rem;
     font-weight: bolder;
     font-family: "Bebas Neue", sans-serif;
+    color: #333333;
 
 }
 
@@ -69,11 +70,12 @@
     font-weight: bold;
     font-size: 1.5rem;
     margin-left: 16px;
+    color: #333333;
 }
 
 .preco-total span {
 
-    color: #8B4513;
+    color: #FF6B00;
 }
 
 
@@ -143,8 +145,8 @@
 .botao {
     font-family: "Roboto", sans-serif;
     color: #fff;
-    background: #D2691E;
-    box-shadow: 0 4px 0 #8B4513;
+    background: #FF6B00;
+    box-shadow: 0 4px 0 #CC5500;
     border-radius: 8px;
     padding: 8px;
     cursor: pointer;
@@ -154,12 +156,12 @@
 .botao:hover {
 
     transform: translateY(-2px);
-    box-shadow: 0 6px 0 #8B4513;
+    box-shadow: 0 6px 0 #CC5500;
 }
 
 .botao:active {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 #8B4513;
+    box-shadow: 0 2px 0 #CC5500;
 }
 
 @media (max-width: 600px) {
@@ -188,11 +190,27 @@ footer {
 
 footer button {
     width: 100%;
-    background-color: #8B4513;
-    /* Marrom estilo cardápio */
-    color: #FFFACD;
+    background-color: #333333;
+    /* Dark grey */
+    color: #ffffff;
     font-size: 1.125rem;
-    /* Creme para texto */
+    /* White text */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    font-weight: bold;
+}
+
+#cart-total-footer {
+    font-weight: bold;
+    color: #FF6B00;
+    font-size: 1.25rem;
+}
+
+.icone-carrinho {
+    width: 24px;
+    height: 24px;
 }
 
 .carrinho-item {

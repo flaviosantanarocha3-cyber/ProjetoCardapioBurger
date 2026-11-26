@@ -5,6 +5,7 @@ const cartBtn = document.getElementById('cart-btn');
 const cartModal = document.getElementById('cart-modal');
 const cartItemContainer = document.getElementById('cart-item');
 const cartTotal = document.getElementById('cart-total');
+const cartTotalFooter = document.getElementById('cart-total-footer');
 const checkoutBtn = document.getElementById('checkout-btn');
 const closeModalBtn = document.getElementById('close-modal-btn');
 const cartCounter = document.getElementById('cart-counter');
@@ -14,9 +15,29 @@ const phone = "5517999999999";
 
 const cepInput = document.getElementById('cep-input');
 const addressNumberInput = document.getElementById('address-number');
+const categoryBtns = document.querySelectorAll('.category-btn');
 
 
 let carrinho = [];
+
+// Category button functionality
+categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        categoryBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+        
+        const category = btn.getAttribute('data-category');
+        
+        // Scroll to the appropriate section
+        if (category === 'hamburgueres') {
+            document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+        } else if (category === 'bebidas') {
+            document.querySelector('.container-bebidas').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
 
 // Abrir  modal carrinho
 cartBtn.addEventListener('click', () => {
@@ -113,6 +134,11 @@ function atualizaCarrinhoModal() {
     // atualiza o carrinho di footer
     const totalQuantidade = carrinho.reduce((acc, item) => acc + item.quantity, 0);
     cartCounter.innerHTML = ` (${totalQuantidade})`;
+    
+    // Update footer total
+    if (cartTotalFooter) {
+        cartTotalFooter.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
 
 }
 

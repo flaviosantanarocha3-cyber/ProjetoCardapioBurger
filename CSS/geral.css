@@ -9,8 +9,8 @@
 }
 
 body {
-  background: linear-gradient(135deg, #FFF8DC, #FAF3D5);
-    /* Cor creme fundo geral */
+  background: #f5f5f5;
+    /* Light grey background */
     font-family: "Roboto", sans-serif;
     /* Fonte padrão para textos */
 }
@@ -36,7 +36,7 @@ label,
 button,
 a {
     font-family: "Roboto", sans-serif;
-    color: #f9f9f9;
+    color: #333333;
 }
 
 input {
